@@ -28,6 +28,7 @@ cursor.execute("DROP TABLE IF EXISTS HarBagasje")
 cursor.execute("DROP TABLE IF EXISTS HarRute")
 cursor.execute("DROP TABLE IF EXISTS Fordelsprogram")
 cursor.execute("DROP TABLE IF EXISTS FlytypeNasjonalitet")
+cursor.execute("DROP TABLE IF EXISTS FlytyperIFlyselskap")
 
 # Create tables
 # Creates Flyselskap table
@@ -60,7 +61,7 @@ cursor.execute("""
 
 # Creates FlytyperIFlyseslskap table
 cursor.execute("""
-               CREATE TABLE FlytyperIFlyseslskap(
+               CREATE TABLE FlytyperIFlyselskap(
                Flyselskapskode TEXT NOT NULL,
                Flytypenavn TEXT NOT NULL,
                FOREIGN KEY (Flyselskapskode) REFERENCES Flyselskap(Flyselskapskode),
@@ -291,17 +292,29 @@ cursor.execute("""
 
 # Inserting values into the correct tables in the database
 
+# Brukstilfelle 1
+cursor.execute("""INSERT INTO Flyplass (Flyplasskode, FlyplassNavn) VALUES
+               ('BOO', 'Bodø Lufthavn'), 
+               ('BGO', 'Bergen Lufthavn Flesland'), 
+               ('OSL', 'Oslo Lufthavn Gardermoen'), 
+               ('SVG', 'Stavanger Lufthavn Sola'), 
+               ('TRD', 'Trondheim Lufthavn Værnes')""")
+
+# Brukstilfelle 2
 cursor.execute("""INSERT INTO Flyselskap (Flyselskapskode, Navn) VALUES
-               ('WF', 'Wideroe'), ('SK', 'SAS'), ('DY', 'Norwegian')""")
+               ('WF', 'Wideroe'), 
+               ('SK', 'SAS'), 
+               ('DY', 'Norwegian')""")
 
 cursor.execute("""INSERT INTO Flytype (Navn, AntallSeter, ForsteProdAar, Produsent) VALUES
-               ('Boeing 737 800', 186, 1997, 'The Boeing Company'), ('Airbus a320neo', 180, 2016, 'Airbus Group'), ('Dash-8 100', 120, 1984, 'De Havilland Canada')""")
+               ('Boeing 737 800', 186, 1997, 'The Boeing Company'), 
+               ('Airbus a320neo', 180, 2016, 'Airbus Group'), 
+               ('Dash-8 100', 120, 1984, 'De Havilland Canada')""")
 
-cursor.execute("""INSERT INTO FlytyperIFlyseslskap (Flyselskapskode, Flytypenavn) VALUES
-               ('WF', 'Dash-8 100'), ('SK', 'Airbus a320neo'), ('DY', 'Boeing 737 800')""")
-
-cursor.execute("""INSERT INTO Flyplass (Flyplasskode, FlyplassNavn) VALUES
-               ('BOO', 'Bodø Lufthavn'), ('BGO', 'Bergen Lufthavn Flesland'), ('OSL', 'Oslo Lufthavn Gardermoen'), ('SVG', 'Stavanger Lufthavn Sola'), ('TRD', 'Trondheim Lufthavn Værnes')""")
+cursor.execute("""INSERT INTO FlytyperIFlyselskap (Flyselskapskode, Flytypenavn) VALUES
+               ('WF', 'Dash-8 100'), 
+               ('SK', 'Airbus a320neo'), 
+               ('DY', 'Boeing 737 800')""")
 
 cursor.execute("""INSERT INTO Fly(RegNr, Navn, AarSattIDrift, Flytypenavn, Flyselskapskode) VALUES 
                ('LN-ENU','NULL', '2015', 'Boeing 737 800', 'DY'),  
@@ -317,6 +330,7 @@ cursor.execute("""INSERT INTO Fly(RegNr, Navn, AarSattIDrift, Flytypenavn, Flyse
                 ('LN-WIL','Narvik', '1995', 'Dash-8 100', 'WF')
                """)
 
+# Brukstilfelle 3
 cursor.execute("""
                 INSERT INTO Flyrute(FlyruteNr, Ukedagskode, Oppstartsdato, Sluttdato, Flyselskapkode, FlytypePaaRute) VALUES
                ('WF1311', '12345', 'NULL', 'NULL', 'WF', 'Dash-8 100'),
@@ -337,6 +351,7 @@ cursor.execute("""
                ('10:00', '12:10', 'TRD', 'SVG', '2200', '1700', '1000', '5')
 """)
 
+# Brukstilfelle 4
 cursor.execute(""" 
                 INSERT INTO Flyvning(Lopenummer, FlyvningStatus, Dato, FlyRegNr, FlyruteNr) VALUES
                ('1', 'planned', '2025-04-01', 'LN-WIH', 'WF1302'),
@@ -344,11 +359,38 @@ cursor.execute("""
                ('5', 'planned', '2025-04-01', 'SE-RUB', 'SK888')        
 """)
 
-cursor.execute(""" 
-                SELECT Flyrute.FlytypePaaRute, Flytype.Navn
-                FROM Flyrute, Flytype
-                WHERE Flyrute.FlytypePaaRute = Flytype.Navn
+# Brukstilfelle 5
+cursor.execute("""
+    SELECT 
+        FlytyperIFlyselskap.Flyselskapskode, 
+        Flytype.Navn,
+        COUNT(Fly.RegNr) AS AntallFly
+    FROM 
+        FlytyperIFlyselskap 
+    INNER JOIN 
+        Fly ON FlytyperIFlyselskap.Flyselskapskode = Fly.Flyselskapskode
+    INNER JOIN 
+        Flytype ON Fly.Flytypenavn = Flytype.Navn
+    GROUP BY 
+        FlytyperIFlyselskap.Flyselskapskode, 
+        Flytype.Navn
+    ORDER BY 
+        FlytyperIFlyselskap.Flyselskapskode, 
+        Flytype.Navn
 """)
+
+# Brukstifelle 8
+cursor.execute(""" 
+    INSERT INTO Billettkjop(KjopRefNr, TurRetur, Totalpris, KundeNr) VALUES
+    ('11', 'False', '899', '111')
+""")
+
+cursor.execute("""
+    INSERT INTO Flybillett(BetaltPris, Setevalg, Kategori, Refnummer) VALUES
+    ('899', '24A','okonomi','11')
+""")
+
+
 # cursor.execute("SELECT * FROM Flytype")
 rows = cursor
 for row in rows:
