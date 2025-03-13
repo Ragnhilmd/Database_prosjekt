@@ -379,7 +379,7 @@ cursor.execute("""
         Flytype.Navn
 """)
 
-# Brukstifelle 8
+# Brukstifelle 8 - denne må fikses
 cursor.execute(""" 
     INSERT INTO Billettkjop(KjopRefNr, TurRetur, Totalpris, KundeNr) VALUES
     ('11', 'False', '899', '111')
