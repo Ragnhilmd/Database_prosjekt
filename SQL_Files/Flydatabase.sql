@@ -1,3 +1,7 @@
+-- SQL script to create the database for prodject part 1 in TDT4145.
+-- Created by:
+-- Group 130
+
 PRAGMA foreign_keys = ON;
 CREATE DATABASE IF NOT EXISTS FlyDatabase;
 

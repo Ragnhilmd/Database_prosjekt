@@ -292,7 +292,7 @@ cursor.execute("""
 
 # Inserting values into the correct tables in the database
 
-# Brukstilfelle 1
+# Brukstilfelle 1 (lagt inn i SQL)
 cursor.execute("""INSERT INTO Flyplass (Flyplasskode, FlyplassNavn) VALUES
                ('BOO', 'Bodø Lufthavn'), 
                ('BGO', 'Bergen Lufthavn Flesland'), 
@@ -300,7 +300,7 @@ cursor.execute("""INSERT INTO Flyplass (Flyplasskode, FlyplassNavn) VALUES
                ('SVG', 'Stavanger Lufthavn Sola'), 
                ('TRD', 'Trondheim Lufthavn Værnes')""")
 
-# Brukstilfelle 2
+# Brukstilfelle 2 (Lagt inn i SQL)
 cursor.execute("""INSERT INTO Flyselskap (Flyselskapskode, Navn) VALUES
                ('WF', 'Wideroe'), 
                ('SK', 'SAS'), 
