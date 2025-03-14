@@ -330,7 +330,7 @@ cursor.execute("""INSERT INTO Fly(RegNr, Navn, AarSattIDrift, Flytypenavn, Flyse
                 ('LN-WIL','Narvik', '1995', 'Dash-8 100', 'WF')
                """)
 
-# Brukstilfelle 3
+# Brukstilfelle 3 (lagt inn i SQL)
 cursor.execute("""
                 INSERT INTO Flyrute(FlyruteNr, Ukedagskode, Oppstartsdato, Sluttdato, Flyselskapkode, FlytypePaaRute) VALUES
                ('WF1311', '12345', 'NULL', 'NULL', 'WF', 'Dash-8 100'),
@@ -351,7 +351,7 @@ cursor.execute("""
                ('10:00', '12:10', 'TRD', 'SVG', '2200', '1700', '1000', '5')
 """)
 
-# Brukstilfelle 4
+# Brukstilfelle 4 (lagt inn i SQL)
 cursor.execute(""" 
                 INSERT INTO Flyvning(Lopenummer, FlyvningStatus, Dato, FlyRegNr, FlyruteNr) VALUES
                ('1', 'planned', '2025-04-01', 'LN-WIH', 'WF1302'),
@@ -359,7 +359,7 @@ cursor.execute("""
                ('5', 'planned', '2025-04-01', 'SE-RUB', 'SK888')        
 """)
 
-# Brukstilfelle 5
+# Brukstilfelle 5 (lagt inn i python-mappen)
 cursor.execute("""
     SELECT 
         FlytyperIFlyselskap.Flyselskapskode, 
