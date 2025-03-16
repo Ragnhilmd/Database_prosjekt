@@ -3,7 +3,7 @@ import sqlite3
 
 def findCompanyFleet():
     try: 
-        conn = sqlite3.connetct('/Flydatabase.db')
+        conn = sqlite3.connect('/Flydatabase.db')
         cursor = conn.cursor()
         cursor.execute(f"""SELECT 
         FlytyperIFlyselskap.Flyselskapskode, 
@@ -23,8 +23,11 @@ def findCompanyFleet():
         Flytype.Navn
                        """)   
         result = cursor.fetchall()
+        print(result)
     except sqlite3.error as e:
         print(f"An error occured {e}")
     finally:
-        conn.close()
+        if conn:
+            conn.close()
     return result
+    

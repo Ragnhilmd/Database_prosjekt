@@ -1,11 +1,8 @@
--- SQL script to create the database for prodject part 1 in TDT4145.
+-- SQL script to create the database for project part 1 in TDT4145.
 -- Created by:
 -- Group 130
 
 PRAGMA foreign_keys = ON;
-CREATE DATABASE IF NOT EXISTS FlyDatabase;
-
-USE FlyDatabase;
 
 -- Drop existing tables if there are any
 DROP TABLE IF EXISTS Flyselskap;
@@ -88,7 +85,7 @@ CREATE TABLE Flyrute (
 	Flyselskapkode INT NOT NULL,
 	FlytypePaaRute VARCHAR(50) NOT NULL,
 	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
-	FOREIGN KEY (FlytypePåRute) REFERENCES Flytype (Navn)
+	FOREIGN KEY (FlytypePaaRute) REFERENCES Flytype (Navn)
 );
 
 -- Rad
