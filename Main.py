@@ -1,6 +1,7 @@
 import sqlite3
 from Python_Files.FindCompanyFleet import findCompanyFleet
-from Python_Files.flytransport import createDatabase
+from Python_Files.Flytransport import createDatabase
+from Python_Files.InitializeFlytransport import initializeDatabase
 
 """ def display_airports(conn):
     create_connection()
@@ -19,6 +20,7 @@ from Python_Files.flytransport import createDatabase
 def main():
     print("Hei! Velkommen til vårt flytransportdatabase!")
     print("For å initialisere databasen, skriv -start.")
+    print("For liste over kommandoer, skriv inn '-hjelp")
     
     while input != ("-avslutt"):
         valg = input("Skriv her: ")
@@ -29,7 +31,16 @@ def main():
                 createDatabase()
                 print("Initialisering av databasen var vellykket")
             except sqlite3.Error as message:
-                print("An error occurred: ", message)
+                print("En feil oppstod: ", message)
+
+        elif valg == "-1":
+            print ("Mater data inn i databasen")
+            try:
+                initializeDatabase()
+                print ("Innmating av data var vellykket")
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
+
 
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
@@ -46,7 +57,7 @@ def main():
 
     # Hjelpekommandoer
     def hjelp():
-        print("'-start' : Lager en ny database. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
+        print("'-start' : Lager en ny tabase. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
         print("'-1' : Fyller databasen med flyplasser")
         print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
         print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")

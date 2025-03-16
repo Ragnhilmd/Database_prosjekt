@@ -80,9 +80,9 @@ CREATE TABLE Fly (
 CREATE TABLE Flyrute (
 	Flyrutenr VARCHAR(10) PRIMARY KEY,
 	Ukedagskode INT NOT NULL,
-	Oppstartsdato DATE NOT NULL,
+	Oppstartsdato DATE,
 	Sluttdato DATE,
-	Flyselskapkode INT NOT NULL,
+	Flyselskapkode CHAR(2) NOT NULL,
 	FlytypePaaRute VARCHAR(50) NOT NULL,
 	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
 	FOREIGN KEY (FlytypePaaRute) REFERENCES Flytype (Navn)
@@ -107,7 +107,7 @@ CREATE TABLE Sete(
 
 -- Flyvning tabell
 CREATE TABLE Flyvning (
-	Lopenummer INT, 
+	Lopenummer INT UNIQUE, 
 	FlyvningStatus VARCHAR(20) NOT NULL,
     Dato DATE NOT NULL, 
 	FlyRegNr CHAR(6) NOT NULL,
@@ -123,8 +123,11 @@ CREATE TABLE Delflyvning (
 	Startflyplass CHAR(3) NOT NULL, 
 	Sluttflyplass CHAR(3) NOT NULL, 
 	Avgangstid TIME NOT NULL, 
-	Ankomsttid TIME NOT NULL, 
-	FlyvningLopNr INT NOT NULL,
+	Ankomsttid TIME NOT NULL,
+	Premiumpris INT NOT NULL,
+	Okonomipris INT NOT NULL,
+	Budsjettpris INT NOT NULL, 
+	FlyvningLopNr INT,
 	FOREIGN KEY(FlyvningLopNr) REFERENCES Flyvning(Lopenummer)
 );
 
@@ -169,7 +172,7 @@ CREATE TABLE Bagasje (
 CREATE TABLE FlyvningMellom (
 	FlyplasskodeFra CHAR(3) NOT NULL,
     FlyplasskodeTil CHAR(3) NOT NULL,
-	FlyvningLopNr INT NOT NULL,
+	FlyvningLopNr INT,
 	FaktiskAvgang time NOT NULL,
 	FaktiskAnkomst time NOT NULL,
 	FOREIGN KEY(FlyvningLopNr) REFERENCES Flyvning(Lopenummer),
@@ -191,7 +194,7 @@ CREATE TABLE FlyBygdAv (
 CREATE TABLE DelFlyvningBillett (
 	BillettID INT,
 	DelflyvID INT NOT NULL,
-	FOREIGN KEY(BillettID) REFERENCES Flybillett(RefNr),
+	FOREIGN KEY(BillettID) REFERENCES Flybillett(BillettID),
 	FOREIGN KEY(DelflyvID) REFERENCES Delflyvning(DelflyvningID)
 );
 
