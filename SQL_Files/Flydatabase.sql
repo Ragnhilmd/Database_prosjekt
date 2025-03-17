@@ -2,7 +2,7 @@
 -- Created by:
 -- Group 130
 
-PRAGMA foreign_keys = ON;
+--PRAGMA foreign_keys = ON;
 
 -- Drop existing tables if there are any
 DROP TABLE IF EXISTS Flyselskap;
@@ -30,7 +30,7 @@ DROP TABLE IF EXISTS Fordelsprogram;
 
 -- Flyselskap tabell
 CREATE TABLE Flyselskap(
-    Flyselskapkode CHAR(2) PRIMARY KEY, 
+    Flyselskapskode CHAR(2) PRIMARY KEY, 
     Navn VARCHAR(15) NOT NULL
 );
 
@@ -53,9 +53,9 @@ CREATE TABLE Flytype(
 
 -- FlytyperIFlyselskap tabell
 CREATE TABLE FlytyperIFlyselskap (
-	Flyselskapkode CHAR(2) NOT NULL, 
+	flyselskapskode CHAR(2) NOT NULL, 
 	Flytypenavn VARCHAR(50) NOT NULL,
-	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
+	FOREIGN KEY (flyselskapskode) REFERENCES Flyselskap (flyselskapskode),
 	FOREIGN KEY (Flytypenavn) REFERENCES Flytype (Navn)
 );
 
@@ -71,8 +71,8 @@ CREATE TABLE Fly (
 	Navn VARCHAR(50),
 	AarSattIDrift YEAR NOT NULL,
 	Flytypenavn VARCHAR (50) NOT NULL,
-	Flyselskapkode char(2) NOT NULL,
-	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
+	flyselskapskode char(2) NOT NULL,
+	FOREIGN KEY (flyselskapskode) REFERENCES Flyselskap (flyselskapskode),
 	FOREIGN KEY (Flytypenavn) REFERENCES Flytype (Navn)
 );
 
@@ -82,9 +82,9 @@ CREATE TABLE Flyrute (
 	Ukedagskode INT NOT NULL,
 	Oppstartsdato DATE,
 	Sluttdato DATE,
-	Flyselskapkode CHAR(2) NOT NULL,
+	flyselskapskode CHAR(2) NOT NULL,
 	FlytypePaaRute VARCHAR(50) NOT NULL,
-	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
+	FOREIGN KEY (flyselskapskode) REFERENCES Flyselskap (flyselskapskode),
 	FOREIGN KEY (FlytypePaaRute) REFERENCES Flytype (Navn)
 );
 
@@ -226,7 +226,7 @@ CREATE TABLE HarRute (
 CREATE TABLE Fordelsprogram (
 	Kundenr INT NOT NULL,
 	Referanse VARCHAR(500),
-	Flyselskapkode VARCHAR(255) NOT NULL,
+	flyselskapskode VARCHAR(255) NOT NULL,
 	FOREIGN KEY(Kundenr) REFERENCES Kunde(Kundenr),
-	FOREIGN KEY(Flyselskapkode) REFERENCES Flyselskap(Flyselskapkode)
+	FOREIGN KEY(flyselskapskode) REFERENCES Flyselskap(flyselskapskode)
 );
