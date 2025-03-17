@@ -2,7 +2,7 @@
 -- Created by:
 -- Group 130
 
-PRAGMA foreign_keys = ON;
+-- PRAGMA foreign_keys = ON;
 
 -- Drop existing tables if there are any
 DROP TABLE IF EXISTS Flyselskap;
@@ -30,7 +30,7 @@ DROP TABLE IF EXISTS Fordelsprogram;
 
 -- Flyselskap tabell
 CREATE TABLE Flyselskap(
-    Flyselskapkode CHAR(2) PRIMARY KEY, 
+    Flyselskapskode CHAR(2) PRIMARY KEY, 
     Navn VARCHAR(15) NOT NULL
 );
 
@@ -53,9 +53,9 @@ CREATE TABLE Flytype(
 
 -- FlytyperIFlyselskap tabell
 CREATE TABLE FlytyperIFlyselskap (
-	Flyselskapkode CHAR(2) NOT NULL, 
+	Flyselskapskode CHAR(2) NOT NULL, 
 	Flytypenavn VARCHAR(50) NOT NULL,
-	FOREIGN KEY (Flyselskapkode) REFERENCES Flyselskap (Flyselskapkode),
+	FOREIGN KEY (Flyselskapskode) REFERENCES Flyselskap (Flyselskapskode),
 	FOREIGN KEY (Flytypenavn) REFERENCES Flytype (Navn)
 );
 
