@@ -1,5 +1,5 @@
 import sqlite3
-from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflåte
+from Python_Files.FindCompanyFleet import findCompanyFleet
 from Python_Files.Flytransport import createDatabase
 from Python_Files.InitializeFlytransport import initializeDatabase
 
@@ -44,8 +44,9 @@ def main():
 
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
-            flyselskapsFlåte = FinnFlyselskapsflåte()
-            print(flyselskapsFlåte)
+            findCompanyFleet()
+            print(findCompanyFleet)
+            
 
         elif valg == "-hjelp":
             hjelp()    

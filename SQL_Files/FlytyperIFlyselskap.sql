@@ -1,6 +1,10 @@
-SELECT FlytyperIFlyselskap.Flyselskapskode, Flytype.Navn, COUNT(Fly.RegNr) AS AntallFly
-FROM FlytyperIFlyselskap 
-INNER JOIN Fly ON Fly.Flyselskapskode = FlytyperIFlyselskap.Flyselskapskode
-INNER JOIN Flytype ON Fly.Flytypenavn = Flytype.Navn
-GROUP BY FlytyperIFlyselskap.Flyselskapskode, Flytype.Navn
-                                           
+SELECT 
+    FlytyperIFlyselskap.Flyselskapskode AS Flyselskap, 
+    Fly.Flytypenavn AS Flytype, 
+    COUNT(*) AS AntallFly
+FROM 
+    FlytyperIFlyselskap
+INNER JOIN 
+    Fly ON FlytyperIFlyselskap.Flytypenavn = Fly.Flytypenavn
+GROUP BY 
+    FlytyperIFlyselskap.Flyselskapskode, Fly.Flytypenavn;                                          
