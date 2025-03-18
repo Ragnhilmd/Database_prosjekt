@@ -55,7 +55,7 @@ def main():
         elif valg == "-6":
             print("Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
             flyplasskode = input("Skriv inn flyplasskode: ")
-            ukedag = input("Skriv inn ukedag (f.eks. 1 for mandag): ")
+            ukedag = input("Skriv inn ukedag: ")
             type = input("Skriv 'avganger' eller 'ankomster': ")
             try:
                 find_flyruter(flyplasskode, ukedag, type)
