@@ -1,6 +1,9 @@
 # Brukstilfelle 5
 import sqlite3
 
+
+# Må endre på spørringen, slik at vi får ut navn på flyselskap istedenfor flyselskapskode
+
 def findCompanyFleet():
     try: 
         conn = sqlite3.connect('Flydatabase.db')
