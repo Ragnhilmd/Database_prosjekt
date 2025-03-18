@@ -48,12 +48,7 @@ def main():
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
             try:
-                flaate = FinnFlyselskapsflaate()
-                if flaate:
-                    for fly in flaate:
-                        print(flaate)
-                else:
-                    print("Finner ingen flåter")
+                FinnFlyselskapsflaate()
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
              
@@ -84,16 +79,16 @@ def main():
             print("Uriktig input, vennligst prøv igjen")
 
     # Hjelpekommandoer
-    def hjelp():
-        print("'-start' : Lager en ny tabase. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
-        print("'-1' : Fyller databasen med flyplasser")
-        print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
-        print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
-        print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
-        print("'-5' : Finn Flyselskap, flytypene deres, og antall fly av hver type.")
-        print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
-        print("'-7' : Bestill billetter for flyvning 1.april 2025.")
-        print("'-8' : Finn ledige seter på en flyvning.")
+def hjelp():
+    print("'-start' : Lager en ny database. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
+    print("'-1' : Fyller databasen med flyplasser")
+    print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
+    print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
+    print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
+    print("'-5' : Finn Flyselskap, flytypene deres, og antall fly av hver type.")
+    print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
+    print("'-7' : Bestill billetter for flyvning 1.april 2025.")
+    print("'-8' : Finn ledige seter på en flyvning.")
             
 
 main()
