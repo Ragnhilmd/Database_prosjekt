@@ -44,8 +44,11 @@ def main():
 
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
-            findCompanyFleet()
-            print(findCompanyFleet)
+            try:
+                findCompanyFleet()
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
+
             
 
         elif valg == "-hjelp":

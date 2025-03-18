@@ -5,16 +5,11 @@ def findCompanyFleet():
     try: 
         conn = sqlite3.connect('Flydatabase.db')
         cursor = conn.cursor()
-        cursor.execute(f"""SELECT 
-                                FlytyperIFlyselskap.Flyselskapskode AS Flyselskap
-                                Fly.Flytypenavn AS Flytype
-                                COUNT(*) AS AntallFly
-                            FROM 
-                                FlytyperIFlyselskap
-                            INNER JOIN
-                                Fly ON FlytyperIFlyselskap.Flytypenavn = Fly.Flytypenavn
-                            GROUP BY
-                                FlytyperIFLyselskap.Flyselskapskode, Fly.Flytypenavn
+        cursor.execute(f"""SELECT FlytyperIFlyselskap.Flyselskapskode, Flytype.Navn, COUNT(Fly.RegNr) AS AntallFly
+                            FROM FlytyperIFlyselskap 
+                            INNER JOIN Fly ON Fly.Flyselskapskode = FlytyperIFlyselskap.Flyselskapskode
+                            INNER JOIN Flytype ON Fly.Flytypenavn = Flytype.Navn
+                            GROUP BY FlytyperIFlyselskap.Flyselskapskode, Flytype.Navn
                                             """) 
         result = cursor.fetchall()
         print(result)
