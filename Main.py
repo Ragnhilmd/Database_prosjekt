@@ -2,6 +2,8 @@ import sqlite3
 from Python_Files.FindCompanyFleet import findCompanyFleet
 from Python_Files.Flytransport import createDatabase
 from Python_Files.InitializeFlytransport import initializeDatabase
+from Python_Files.FinnFlyrute import find_flyruter
+
 
 """ def display_airports(conn):
     create_connection()
@@ -48,8 +50,16 @@ def main():
                 findCompanyFleet()
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
-
-            
+        
+        elif valg == "-6":
+            print("Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
+            flyplasskode = input("Skriv inn flyplasskode: ")
+            ukedag = input("Skriv inn ukedag (f.eks. 1 for mandag): ")
+            type = input("Skriv 'avganger' eller 'ankomster': ")
+            try:
+                find_flyruter(flyplasskode, ukedag, type)
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
 
         elif valg == "-hjelp":
             hjelp()    
