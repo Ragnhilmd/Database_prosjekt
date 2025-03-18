@@ -1,10 +1,12 @@
 SELECT 
-    FlytyperIFlyselskap.Flyselskapskode AS Flyselskap, 
+    Flyselskap.Navn as Flyselskap, 
     Fly.Flytypenavn AS Flytype, 
     COUNT(*) AS AntallFly
 FROM 
     FlytyperIFlyselskap
 INNER JOIN 
     Fly ON FlytyperIFlyselskap.Flytypenavn = Fly.Flytypenavn
+INNER JOIN
+    Flyselskap ON FlytyperIFlyselskap.Flyselskapskode = Flyselskap.Flyselskapskode
 GROUP BY 
-    FlytyperIFlyselskap.Flyselskapskode, Fly.Flytypenavn;                                          
+    Flyselskap.Navn, Fly.Flytypenavn;                                          

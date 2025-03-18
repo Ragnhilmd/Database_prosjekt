@@ -1,8 +1,9 @@
 import sqlite3
-from Python_Files.FindCompanyFleet import findCompanyFleet
 from Python_Files.Flytransport import createDatabase
 from Python_Files.InitializeFlytransport import initializeDatabase
 from Python_Files.FinnFlyrute import find_flyruter
+from Python_Files.BestillBilletter import bestillBilletter
+from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflaate
 
 
 """ def display_airports(conn):
@@ -47,10 +48,10 @@ def main():
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
             try:
-                findCompanyFleet()
+                FinnFlyselskapsflaate()
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
-        
+             
         elif valg == "-6":
             print("Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
             flyplasskode = input("Skriv inn flyplasskode: ")
@@ -58,6 +59,14 @@ def main():
             type = input("Skriv 'avganger' eller 'ankomster': ")
             try:
                 find_flyruter(flyplasskode, ukedag, type)
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
+                
+        elif valg == "-7":
+            try:
+                print("Betiller billetter...")
+                bestillBilletter()
+                print("Bestillingen gjennomført!")
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
 
@@ -70,15 +79,16 @@ def main():
             print("Uriktig input, vennligst prøv igjen")
 
     # Hjelpekommandoer
-    def hjelp():
-        print("'-start' : Lager en ny tabase. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
-        print("'-1' : Fyller databasen med flyplasser")
-        print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
-        print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
-        print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
-        print("'-5' : Finn Flyselskap, flytypene deres, og antall fly av hver type.")
-        print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
-        print("'-7' : Bestill billetter for flyvning 1.april 2025.")
-        print("'-8' : Finn ledige seter på en flyvning.")
-        
+def hjelp():
+    print("'-start' : Lager en ny database. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
+    print("'-1' : Fyller databasen med flyplasser")
+    print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
+    print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
+    print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
+    print("'-5' : Finn Flyselskap, flytypene deres, og antall fly av hver type.")
+    print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
+    print("'-7' : Bestill billetter for flyvning 1.april 2025.")
+    print("'-8' : Finn ledige seter på en flyvning.")
+            
+
 main()
