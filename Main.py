@@ -1,9 +1,9 @@
 import sqlite3
-from Python_Files.FindCompanyFleet import findCompanyFleet
 from Python_Files.Flytransport import createDatabase
 from Python_Files.InitializeFlytransport import initializeDatabase
 from Python_Files.FinnFlyrute import find_flyruter
 from Python_Files.BestillBilletter import bestillBilletter
+from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflaate
 
 
 """ def display_airports(conn):
@@ -48,7 +48,12 @@ def main():
         elif valg == "-5":
             print("Finner flyselskap, og deres tilhørende flytyper og antall fly")
             try:
-                findCompanyFleet()
+                flaate = FinnFlyselskapsflaate()
+                if flaate:
+                    for fly in flaate:
+                        print(flaate)
+                else:
+                    print("Finner ingen flåter")
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
              

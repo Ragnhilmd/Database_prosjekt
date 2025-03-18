@@ -2,7 +2,7 @@
 import sqlite3
 
 #Leser "Insertion.sql-filen og mater dataen inn i databasen"
-def FinnFlyselskapsflåte():
+def FinnFlyselskapsflaate():
     try:
         conn = sqlite3.connect("Flydatabase.db")
         cursor = conn.cursor()
