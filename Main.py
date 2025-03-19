@@ -80,6 +80,4 @@ def main():
         print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
         print("'-7' : Bestill billetter for flyvning 1.april 2025.")
         print("'-8' : Finn ledige seter på en flyvning.")
-            
-
 main()
