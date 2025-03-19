@@ -2,7 +2,7 @@
 import sqlite3
 
 #Leser "Insertion.sql-filen og mater dataen inn i databasen"
-def FinnFlyselskapsflåte():
+def FinnFlyselskapsflaate():
     try:
         conn = sqlite3.connect("Flydatabase.db")
         cursor = conn.cursor()
@@ -11,9 +11,14 @@ def FinnFlyselskapsflåte():
             sqlString = sqFile.read()
 
         cursor.execute(sqlString)
-
+        
         result = cursor.fetchall()
-        return result
+        
+        if result:
+            for row in result:
+                print (row)
+        else:
+            print("Finner ingen flåter")
 
     except sqlite3.Error as e:
         print(f"En feil oppstod: {e}")
