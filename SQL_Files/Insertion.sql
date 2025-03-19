@@ -1,6 +1,6 @@
--- SQL script to create the database for prodject part 1 in TDT4145
--- Created by:
--- Group 130
+-- SQL script til databasen fra prosjekt del 1, og brukstilfeller 1 og 2 i TDT4145
+-- Laget av:
+-- Gruppe 130
 
 -- Insert data
 -- Brukstilfelle 1
@@ -59,5 +59,3 @@ INSERT INTO Delflyvning VALUES (4, 'OSL', 'TRD','08:00', '09:05', 1500, 1000, 50
 INSERT INTO Delflyvning VALUES (5, 'TRD', 'BGO','10:00', '11:10', 2000, 1500, 800, 5);
 INSERT INTO Delflyvning VALUES (6, 'BGO', 'SVG','11:40', '12:10', 1000, 700, 350, 5);
 INSERT INTO Delflyvning VALUES (7, 'TRD', 'SVG','10:00', '12:10', 2200, 1700, 1000, 5);
-
-

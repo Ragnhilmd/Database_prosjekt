@@ -25,7 +25,7 @@ Velkommen til flydatabasen vår. Dette er en manual for hvordan man skal gå fre
 
 Nb! Kommandoen "-1" må kjøres før kommandoene som er listet under.
 
-5. "-1": Fyller databasen med eksempeldata (brukstilfelle 1,2 og 3)
+5. "-1": Fyller databasen med eksempeldata (brukstilfelle 1,2, 3 og 4)
 6. "-2":
 7. "-3":
 8. "-4": Legger flyvninger for rutene WF1302 (BOO-TDR),
