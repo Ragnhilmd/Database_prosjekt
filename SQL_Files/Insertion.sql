@@ -51,13 +51,17 @@ INSERT INTO Flyvning VALUES (1, 'planned', '2025-04-01', 'LN-WIH', 'WF1302');
 INSERT INTO Flyvning VALUES (3, 'planned', '2025-04-01', 'LN-ENU', 'DY753');
 INSERT INTO Flyvning VALUES (5, 'planned', '2025-04-01', 'SE-RUB', 'SK888');
 
+-- Brukstilfelle 6
+INSERT INTO Flyvning VALUES (4, 'planned', '2025-04-01', 'LN-WIA', 'WF1311');
+INSERT INTO Flyvning VALUES (6, 'planned', '2025-04-01', 'SE-DIR', 'SK332');
+
 -- Brukstilfelle 3
-INSERT INTO Delflyvning VALUES (1, 'TRD', 'BOO','15:15','16:20', 2018, 899, 599, 1);
-INSERT INTO Delflyvning VALUES (2, 'BOO', 'TRD','07:35', '08:40', 2018, 899, 599, null);
-INSERT INTO Delflyvning VALUES (3, 'TRD', 'OSL','10:20', '11:15', 1500, 1000, 500, 3);
-INSERT INTO Delflyvning VALUES (4, 'OSL', 'TRD','08:00', '09:05', 1500, 1000, 500, null);
-INSERT INTO Delflyvning VALUES (5, 'TRD', 'BGO','10:00', '11:10', 2000, 1500, 800, 5);
-INSERT INTO Delflyvning VALUES (6, 'BGO', 'SVG','11:40', '12:10', 1000, 700, 350, 5);
-INSERT INTO Delflyvning VALUES (7, 'TRD', 'SVG','10:00', '12:10', 2200, 1700, 1000, 5);
+INSERT INTO Delflyvning VALUES (10, 'TRD', 'BOO','15:15','16:20', 2018, 899, 599, 4);
+INSERT INTO Delflyvning VALUES (20, 'BOO', 'TRD','07:35', '08:40', 2018, 899, 599, 1);
+INSERT INTO Delflyvning VALUES (30, 'TRD', 'OSL','10:20', '11:15', 1500, 1000, 500, 3);
+INSERT INTO Delflyvning VALUES (40, 'OSL', 'TRD','08:00', '09:05', 1500, 1000, 500, 6);
+INSERT INTO Delflyvning VALUES (50, 'TRD', 'BGO','10:00', '11:10', 2000, 1500, 800, 5);
+INSERT INTO Delflyvning VALUES (60, 'BGO', 'SVG','11:40', '12:10', 1000, 700, 350, 5);
+INSERT INTO Delflyvning VALUES (70, 'TRD', 'SVG','10:00', '12:10', 2200, 1700, 1000, 5);
 
 
