@@ -173,8 +173,8 @@ CREATE TABLE FlyvningMellom (
 	FlyplasskodeFra CHAR(3) NOT NULL,
     FlyplasskodeTil CHAR(3) NOT NULL,
 	FlyvningLopNr INT,
-	FaktiskAvgang time NOT NULL,
-	FaktiskAnkomst time NOT NULL,
+	FaktiskAvgang time,
+	FaktiskAnkomst time,
 	FOREIGN KEY(FlyvningLopNr) REFERENCES Flyvning(Lopenummer),
 	FOREIGN KEY(FlyplasskodeFra) REFERENCES Flyplass(Flyplasskode),
     FOREIGN KEY(FlyplasskodeTil) REFERENCES Flyplass(Flyplasskode)
