@@ -5,6 +5,7 @@ from Python_Files.FinnFlyrute import find_flyruter
 from Python_Files.BestillBilletter import bestillBilletter
 from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflaate
 from Python_Files.FinnLedigeSeter2 import hent_flytype_for_rute, hent_flyvninger, hent_ledige_seter
+from Python_Files.SettInSeter import fyll_rad_tabell
 
 
 def main():
@@ -59,6 +60,19 @@ def main():
         
         elif valg == "-8":
             try:
+                fyll_rad_tabell()
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
+        elif valg == "-hjelp":
+            hjelp()    
+        elif valg =="-avslutt":
+            print("Farvel!")
+            break
+        else:
+            print("Uriktig input, vennligst prøv igjen")
+
+            """
+            
                 # Finne flytype på flyrute
                 rutenr = input("Velg rutenummer: ")
                 flytype = hent_flytype_for_rute(rutenr)
@@ -90,18 +104,8 @@ def main():
                             print(f"Sete: {sete[0]}, Rad: {sete[1]}, Nødutgang: {'Ja' if sete[2] else 'Nei'}")
                     else:
                         print("Ingen ledige seter på denne delflyvningen")
-            except sqlite3.Error as message:
-                print("En feil oppstod: ", message)
-           
-        
-
-        elif valg == "-hjelp":
-            hjelp()    
-        elif valg =="-avslutt":
-            print("Farvel!")
-            break
-        else:
-            print("Uriktig input, vennligst prøv igjen")
+            """
+         
 
     # Hjelpekommandoer
 def hjelp():

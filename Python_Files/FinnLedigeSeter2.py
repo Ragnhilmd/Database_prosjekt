@@ -16,17 +16,19 @@ def hent_flytype_for_rute(rutenr):
     else:
         return None
 
-def hent_flyvninger(flyrutenummer, dato):
+def hent_flyvninger(dato, flyrutenummer):
 
     query = """
             SELECT f.Lopenummer, f.FlyruteNr, f.Dato, d.Startflyplass, d.Sluttflyplass, d.delflyvningID
             FROM Flyvning f
             JOIN Delflyvning d ON f.Lopenummer = d.FlyvningLopNr
-            WHERE f.Dato = ? AND f.FlyruteNr = ?
+            JOIN Flyrute fr ON f.FlyruteNr = fr.Flyrutenr
+            WHERE f.Dato = ? AND f.FlyruteNr = ?;
     """
-    cursor.execute(query, (flyrutenummer, dato))
-    return cursor.fetchall()
-    
+    cursor.execute(query, (dato, flyrutenummer))
+    result = cursor.fetchall()
+    return result
+
 def hent_ledige_seter(flytype, delflyvning_id):
     query = """
             SELECT s.SeteNr, r.RadNr, r.RadVedNodutgang
@@ -40,10 +42,7 @@ def hent_ledige_seter(flytype, delflyvning_id):
                 SELECT DelflyvningID
                 FROM Flyvning
                 WHERE DelflyvningID= ? AND Dato= ?
-            )
-)
-
-            )
+            ))
     """
     cursor.execute(query, (flytype, delflyvning_id))
     return cursor.fetchall()
