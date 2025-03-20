@@ -16,15 +16,16 @@ def hent_flytype_for_rute(rutenr):
     else:
         return None
 
-def hent_flyvninger(flyrutenummer, dato):
+def hent_flyvninger(dato, flyrutenummer):
 
     query = """
             SELECT f.Lopenummer, f.FlyruteNr, f.Dato, d.Startflyplass, d.Sluttflyplass, d.delflyvningID
             FROM Flyvning f
             JOIN Delflyvning d ON f.Lopenummer = d.FlyvningLopNr
+            JOIN Flyrute fr ON f.FlyruteNr = fr.Flyrutenr
             WHERE f.Dato = ? AND f.FlyruteNr = ?
     """
-    cursor.execute(query, (flyrutenummer, dato))
+    cursor.execute(query, (dato, flyrutenummer))
     return cursor.fetchall()
     
 def hent_ledige_seter(flytype, delflyvning_id):
@@ -40,13 +41,14 @@ def hent_ledige_seter(flytype, delflyvning_id):
                 SELECT DelflyvningID
                 FROM Flyvning
                 WHERE DelflyvningID= ? AND Dato= ?
-            )
-)
-
+                )
             )
     """
     cursor.execute(query, (flytype, delflyvning_id))
     return cursor.fetchall()
     
+
+## Må fylle inn tabellen som heter delflyvningbillett. Så billettId fra billettkjøp og delvlyvningID.
+
 
 
