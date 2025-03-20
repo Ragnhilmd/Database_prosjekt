@@ -4,7 +4,9 @@ from Python_Files.InitializeFlytransport import initializeDatabase
 from Python_Files.FinnFlyrute import find_flyruter
 from Python_Files.BestillBilletter import bestillBilletter
 from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflaate
-from Python_Files.FinnLedigeSeter2 import hent_flytype_for_rute, hent_flyvninger, hent_ledige_seter
+from Python_Files.FinnLedigeSeter2 import hent_flytype_for_rute, hent_flyvninger, hent_ledige_seter, hent_seter_flytype
+from Python_Files.SettInnRaderOgSeter import fyll_sete_tabell, fyll_rad_tabell
+
 
 
 def main():
@@ -27,6 +29,8 @@ def main():
             print ("Mater data inn i databasen")
             try:
                 initializeDatabase()
+                fyll_sete_tabell()
+                fyll_rad_tabell()
                 print ("Innmating av data var vellykket")
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
@@ -59,6 +63,7 @@ def main():
         
         elif valg == "-8":
             try:
+                
                 # Finne flytype på flyrute
                 rutenr = input("Velg rutenummer: ")
                 flytype = hent_flytype_for_rute(rutenr)
@@ -70,11 +75,29 @@ def main():
 
                 # Finne flyvning på gitt dato og rutenummer
                 dato = input("Velg dato (YYYY-MM-DD): ")
-                flyvninger = hent_flyvninger(dato, rutenr)
+                flyvninger = hent_flyvninger (dato, rutenr)
 
                 if not flyvninger:
                     print("Ingen flyvninger funnet for den valgte datoen og rutenummeret.")    
                     return
+                # ledige_seter = hent_ledige_seter(flytype)
+
+                for delflyvning in flyvninger:
+                    ledige_seter = hent_ledige_seter(flytype, delflyvning[-1])
+                    print(ledige_seter)
+                    print("---")
+                #hent_seter_flytype(flytype)
+            except sqlite3.Error as message:
+                print("En feil oppstod: ", message)
+        elif valg == "-hjelp":
+            hjelp()    
+        elif valg =="-avslutt":
+            print("Farvel!")
+            break
+        else:
+            print("Uriktig input, vennligst prøv igjen")
+
+            """
                 
                 # Henter ledige seter for hver delflyvning tilhørende en flyvning
                 for flyvning in flyvninger:
@@ -90,18 +113,8 @@ def main():
                             print(f"Sete: {sete[0]}, Rad: {sete[1]}, Nødutgang: {'Ja' if sete[2] else 'Nei'}")
                     else:
                         print("Ingen ledige seter på denne delflyvningen")
-            except sqlite3.Error as message:
-                print("En feil oppstod: ", message)
-           
-        
-
-        elif valg == "-hjelp":
-            hjelp()    
-        elif valg =="-avslutt":
-            print("Farvel!")
-            break
-        else:
-            print("Uriktig input, vennligst prøv igjen")
+            """
+         
 
     # Hjelpekommandoer
 def hjelp():
