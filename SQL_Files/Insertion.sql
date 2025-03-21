@@ -1,6 +1,6 @@
--- SQL script to create the database for prodject part 1 in TDT4145
--- Created by:
--- Group 130
+-- SQL script til databasen fra prosjekt del 1, og brukstilfeller 1 og 2 i TDT4145
+-- Laget av:
+-- Gruppe 130
 
 -- Insert data
 -- Brukstilfelle 1
