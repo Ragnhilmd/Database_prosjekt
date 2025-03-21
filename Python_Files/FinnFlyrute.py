@@ -24,7 +24,7 @@ def find_flyruter(flyplasskode, ukedag, type):
         JOIN Flyrute FR ON F.FlyruteNr = FR.Flyrutenr
         WHERE DF.Sluttflyplass = ? AND FR.Ukedagskode LIKE ? 
         """
-        cursor.execute(query, (flyplasskode, ukedag))
+        cursor.execute(query, (flyplasskode, "%" + ukedag + "%"))
     else:
         print("Ugyldig type. Velg 'avganger' eller 'ankomster'.")
         return
