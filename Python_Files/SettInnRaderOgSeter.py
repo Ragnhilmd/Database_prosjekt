@@ -30,11 +30,8 @@ def fyll_sete_tabell():
 
     query = "SELECT SeteNr, RadID FROM Sete"
     cursor.execute(query)
-    rows = cursor.fetchall()  # Fetch all the rows from the result
+    cursor.fetchall()  # Fetch all the rows from the result
 
-    # Print each row
-    for row in rows:
-        print(f"SeteNr: {row[0]}, RadID: {row[1]}")
 
 def fyll_rad_tabell():
     radID = 1
@@ -54,9 +51,6 @@ def fyll_rad_tabell():
             conn.commit()
     query = "SELECT RadID, RadVedNodutgang, RadNr, Flytypenavn FROM Rad"
     cursor.execute(query)
-    rows = cursor.fetchall()
-
-    for row in rows:
-        print(f"radID: {row[0]}, RadVedNodutgang: {row[1]}, rad: {row[2]}, flytype: {row[3]}")
+    cursor.fetchall()
 
 

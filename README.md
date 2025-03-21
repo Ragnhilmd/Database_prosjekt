@@ -13,8 +13,6 @@ Velkommen til flydatabasen vår. Dette er en manual for hvordan man skal gå fre
 6. "-6": Finner ukedag, avganger og ankomster på en flyplass, på en gitt dato etter bruker sine ønkser (brukstilfelle 6).
 7. "-7": Bestiller 10 billetter på flyvningen WF1302(TRD-BOO) tirsdag 1.april 2025. (brukstilfelle 7).
 8. "-8": Finner ledige seter på en flyvning (brukstilfelle 8). NB! Kommando (-7) må kjøres først for å gi riktig resultat.
- <!--6. "-4": Legger flyvninger for rutene WF1302 (BOO-TDR),
-DY753 (TRD-OSL) og SK888 (TRD-BGO-SVG), tirsdag 1. april inn i databasen (brukstilfelle 4)  Denne kommentaren kan fjernes hvis vi rekker å fikse -->
 
 ## Fullstendig oversikt over kommandoer i main.py
 
@@ -43,6 +41,7 @@ DY753 (TRD-OSL) og SK888 (TRD-BGO-SVG), tirsdag 1. april inn i databasen (brukst
 - **FinnLedigeSeter.py**: Et python program (med bruk av SQL) som finner ledige seter på en gitt delflyvning som svar på brukstilfelle 8.
 - **Flytransport.py**: En Python-fil som bruker spørringen lagret i **Flydatabase.sql** og legger tabellene inn i databasen.
 - **SettInnRaderOgSeter.py**: En Python fil som setter inn data i Sete-tabellen og Rad-tabellen ved hjelp av SQL spørringer. Nødvendig for å finne ledige seter i brukstilfelle 8.
+- **FlytyperIFlyselskap.py**: En Python-fil som bruker en spørring lagret i **FlytyperIFlyselskap.sql**, og printer ut resultatet av spørringen til bruker.
 
 ### SQL filer
 
@@ -50,7 +49,7 @@ DY753 (TRD-OSL) og SK888 (TRD-BGO-SVG), tirsdag 1. april inn i databasen (brukst
 - **Insertion.sql**: Dette er en SQL-fil som setter inn data, som svar på brukstilfelle 1-4. Noe data s
 - **BestillBilletter.sql**: Dette er en SQL-fil som setter inn billettbestillingen som oppgavebeskrivelsen ber om i brukstilfelle 7. Vi valgte også å sette inn to ekstra flyvninger for flyrutene WF1311 og SK332 selv om ikke brukstilfelle 4 ba om det, fordi vi i vår database har antatt at en flyrute ikke kan eksistere i databasen uten å være tilknyttet en flyvning. Dette kommer frem av kardinalitetene mellom flyrute og flyvning i ER-diagrammet vi leverte i del 1.
 - **FlytyperIFlyselskap.sql**: Dette er en SQL-fil som finner flyselskap, deres tilhørende flytyper, og antallet fly av hver type som svar på brukstifelle 5.
-- **FlytyperIFlyselskap.py**: En Python-fil som bruker en spørring lagret i **FlytyperIFlyselskap.sql**, og printer ut resultatet av spørringen til bruker.
+
 
 ### Annet
 
