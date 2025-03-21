@@ -62,23 +62,51 @@ def hent_seter_flytype(flytype):
     for row in results:
         print(row)
     return results
-"""
-    Sender inn flytype
-    Hente sete for riktig flytype
-    Where sete not in (
-    )
 
-    Først jobbe med select ned til where først
-    Deretteer jobbe med setevalg separat
-    Deretter sette sammen
-    Lag en minitest for å konkatinere 
-    Convert(RadNr, CHAR(3)) - test dette med enkle data 
 
-    AND r.radNr + s.Setenr + "" NOT IN (
-                SELECT Setevalg
-                FROM Billettkjop
-                WHERE DelflyvningID = (
-                SELECT DelflyvningID
-                FROM Flyvning
-                WHERE DelflyvningID= ? AND Dato= ?
-"""
+def printFormaterteSeter(opptatteSeter, seter, nodutgang):
+
+    # Skift ut opptatte seter med XX eller XXX
+    for r, rad in enumerate(seter):
+        for s, sete in enumerate(rad):
+            if sete in opptatteSeter:
+                if r < 10:
+                    seter[r][s] = "  " 
+                else:
+                    seter[r][s] = "   "
+
+    # Konstanter
+    LINJEBREDDE = 24 
+    SEPARATOR = " " * 11 + "-" * (LINJEBREDDE + 4) 
+    UTGANGVENSTRE = "NØDUTGANG<-"
+    UTGANGHØYRE = "->NØDUTGANG"
+    SPACING = len(UTGANGHØYRE)
+
+    print(f"{SEPARATOR}")
+
+    for rad in range(1, len(seter) + 1):
+        sete = seter[rad - 1]
+
+        if len(seter[rad - 1]) <= 2: 
+            # Egen formattering for første rad
+            seteRad = f"{sete[0]}  ---- {sete[1]}"
+            print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}")  
+        else:
+            if rad < 10:
+                if(rad == nodutgang):
+                    seteRad = f"{sete[0]}  - {sete[1]}  ---- {sete[2]}  - {sete[3]}"
+                    print(f"{UTGANGVENSTRE}| {seteRad.center(LINJEBREDDE)} |{UTGANGHØYRE}") 
+                else:
+                    seteRad = f"{sete[0]}  - {sete[1]}  ---- {sete[2]}  - {sete[3]}"
+                    print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}") 
+            else:
+                if(rad == nodutgang):
+                    seteRad = f"{sete[0]} - {sete[1]} ---- {sete[2]} - {sete[3]}"
+                    print(f"{UTGANGVENSTRE}| {seteRad.center(LINJEBREDDE)} |{UTGANGHØYRE}") 
+                else:
+                    seteRad = f"{sete[0]} - {sete[1]} ---- {sete[2]} - {sete[3]}"
+                    print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}") 
+
+    print(f"{SEPARATOR}")
+printFormaterteSeter(opptatteSeter, seter, nodutgang)
+
