@@ -127,7 +127,7 @@ CREATE TABLE Delflyvning (
 	Premiumpris INT NOT NULL,
 	Okonomipris INT NOT NULL,
 	Budsjettpris INT NOT NULL, 
-	FlyvningLopNr INT,
+	FlyvningLopNr INT NOT NULL,
 	FOREIGN KEY(FlyvningLopNr) REFERENCES Flyvning(Lopenummer)
 );
 
