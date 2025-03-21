@@ -32,7 +32,7 @@ def find_flyruter(flyplasskode, ukedag, type):
     result = cursor.fetchall()
 
     if result:
-        print(f"Flyruter fra {flyplasskode} på ukedag {ukedag}:")
+        print(f"Flyruter på flyplass {flyplasskode} på ukedag {ukedag}:")
 
         flight_routes = {}
 
