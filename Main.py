@@ -104,33 +104,15 @@ def main():
             break
         else:
             print("Uriktig input, vennligst prøv igjen")
-
-            """
-                
-                # Henter ledige seter for hver delflyvning tilhørende en flyvning
-                for flyvning in flyvninger:
-                    lopenr = flyvning[0]
-                    delflyvning_id = flyvning[5]
-                    print(f"\nFlyvning {lopenr} fra {flyvning[3]} til {flyvning[4]} på dato {flyvning[2]}")
-            
-                    ledige_seter = hent_ledige_seter(delflyvning_id, flytype)
-
-                    if ledige_seter:
-                        print("Ledige seter: ")
-                        for sete in ledige_seter:
-                            print(f"Sete: {sete[0]}, Rad: {sete[1]}, Nødutgang: {'Ja' if sete[2] else 'Nei'}")
-                    else:
-                        print("Ingen ledige seter på denne delflyvningen")
-            """
          
 
     # Hjelpekommandoer
 def hjelp():
     print("'-start' : Lager en ny database. Dette vil initialisere en ny database med tomme tabeller. \nDenne kommandoen brukes for å starte på nytt.")
     print("'-1' : Fyller databasen med flyplasser")
-    print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
-    print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
-    print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
+    #print("'-2' : Fyller databasen med flytyper, flyselskap og flyflåter.")
+    #print("'-3' : Fyller databasen med eksisterende flyruter, og delflyvninger.")
+    #print("'-4' : Legger til flyvninger for tirsdag 1. april, 2025.")
     print("'-5' : Finn Flyselskap, flytypene deres, og antall fly av hver type.")
     print("'-6' : Finn ukedag, avganger og ankomster på en flyplass, på en gitt dato.")
     print("'-7' : Bestill billetter for flyvning 1.april 2025.")
