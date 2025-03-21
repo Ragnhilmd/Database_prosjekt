@@ -12,7 +12,19 @@ def bestillBilletter():
         cursor.executescript(sqlString)
         conn.commit()
 
-    except sqlite3.Error as e:
-        print(f"En feil oppstod: {e}")
+        cursor.execute("SELECT * FROM Flybillett")
+        resultat = cursor.fetchall()
+        
+
+        if resultat:
+            for indeks, rad in enumerate(resultat, start=1):
+                print(f"Flybillett {indeks}:")
+                print(f"  Pris: {rad[1]}")
+                print(f"  Sete:: {rad[2]}")
+                print(f"  Kategori: {rad[3]}")
+                print("-" * 20)  
+
+    except sqlite3.Error as melding:
+        print(f"En feil oppstod: {melding}")
     finally:
         conn.close()

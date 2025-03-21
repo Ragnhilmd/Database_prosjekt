@@ -55,7 +55,7 @@ def main():
                 
         elif valg == "-7":
             try:
-                print("Betiller billetter...")
+                print("Bestiller billetter...")
                 bestillBilletter()
                 print("Bestillingen gjennomført!")
 
