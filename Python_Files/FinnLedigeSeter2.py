@@ -50,30 +50,63 @@ def hent_ledige_seter(flytype, delflyvingsID):
         print(row)
     return results
 
+def hent_opptatte_seter(flytype, delflyvingsID):
+    query = """
+           SELECT CAST(r.RadNr AS TEXT) || s.SeteNr AS Setevalg
+           FROM Sete s
+           JOIN Rad r ON s.RadID = r.RadID
+           WHERE r.Flytypenavn =  ?
+	       AND Setevalg IN (
+		   SELECT Setevalg
+		   FROM DelFlyvningBillett
+		   JOIN Flybillett f ON DelFlyvningBillett.BillettID = f.BillettID
+		   JOIN Delflyvning d ON DelFlyvningBillett.DelflyvID = d.DelflyvningID
+           WHERE DelflyvningID = ?
+        )
+    """
+    cursor.execute(query, (flytype, delflyvingsID))
+    results = cursor.fetchall()
+    
+    return results
+
 def hent_seter_flytype(flytype):
     query = """
-        SELECT Setevalg
-		   FROM DelFlyvningBillett
-		   JOIN Flybillett ON DelFlyvningBillett.BillettID = Flybillett.BillettID
-		   JOIN Delflyvning ON DelFlyvningBillett.DelflyvID = Delflyvning.DelflyvningID
+        SELECT RadNr, SeteNr, RadVedNodutgang
+		   FROM Rad
+		   JOIN Sete ON Sete.RadID = Rad.RadID 
+           WHERE Flytypenavn = ?
             """
     cursor.execute(query, (flytype, ))
     results = cursor.fetchall()
-    for row in results:
-        print(row)
-    return results
+    seter = []
+    seter_i_rad = []
+    nodutganger = []
+    denne_raden = 1
 
 
-def printFormaterteSeter(opptatteSeter, seter, nodutgang):
+    for rad, sete, utgang in results:
+        if rad != denne_raden:
+            if seter_i_rad:
+                seter.append(seter_i_rad)
+            seter_i_rad = []
+            denne_raden = rad
+        seter_i_rad.append(f"{rad}{sete}")
+        if utgang and rad not in nodutganger:
+            nodutganger.append(rad)
+    seter.append(seter_i_rad)
+    return seter, nodutganger
+
+
+def print_formaterte_seter(opptatte_seter, seter, nodutgang):
 
     # Skift ut opptatte seter med XX eller XXX
     for r, rad in enumerate(seter):
         for s, sete in enumerate(rad):
-            if sete in opptatteSeter:
+            if sete in opptatte_seter:
                 if r < 10:
-                    seter[r][s] = "  " 
+                    seter[r][s] = "XX" 
                 else:
-                    seter[r][s] = "   "
+                    seter[r][s] = "XXX"
 
     # Konstanter
     LINJEBREDDE = 24 
@@ -85,28 +118,23 @@ def printFormaterteSeter(opptatteSeter, seter, nodutgang):
     print(f"{SEPARATOR}")
 
     for rad in range(1, len(seter) + 1):
-        sete = seter[rad - 1]
+        sete_bokstav = seter[rad - 1]
 
         if len(seter[rad - 1]) <= 2: 
             # Egen formattering for første rad
-            seteRad = f"{sete[0]}  ---- {sete[1]}"
-            print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}")  
+            sete_nr = f"{sete_bokstav[0]} ---- {sete_bokstav[1]}"
+            print(f'{" " * SPACING}| {sete_nr.center(LINJEBREDDE)} |{" " * SPACING}') 
         else:
-            if rad < 10:
-                if(rad == nodutgang):
-                    seteRad = f"{sete[0]}  - {sete[1]}  ---- {sete[2]}  - {sete[3]}"
-                    print(f"{UTGANGVENSTRE}| {seteRad.center(LINJEBREDDE)} |{UTGANGHØYRE}") 
-                else:
-                    seteRad = f"{sete[0]}  - {sete[1]}  ---- {sete[2]}  - {sete[3]}"
-                    print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}") 
+            if(rad in nodutgang):
+                sete_nr = f'{sete_bokstav[0]}, {sete_bokstav[1]} ---- {sete_bokstav[2]}, {sete_bokstav[3]}'
+                print(f'{UTGANGVENSTRE}| {sete_nr.center(LINJEBREDDE)} |{UTGANGHØYRE}') 
             else:
-                if(rad == nodutgang):
-                    seteRad = f"{sete[0]} - {sete[1]} ---- {sete[2]} - {sete[3]}"
-                    print(f"{UTGANGVENSTRE}| {seteRad.center(LINJEBREDDE)} |{UTGANGHØYRE}") 
-                else:
-                    seteRad = f"{sete[0]} - {sete[1]} ---- {sete[2]} - {sete[3]}"
-                    print(f"{" " * SPACING}| {seteRad.center(LINJEBREDDE)} |{" " * SPACING}") 
+                sete_nr = f'{sete_bokstav[0]}, {sete_bokstav[1]} ---- {sete_bokstav[2]}, {sete_bokstav[3]}'
+                print(f'{" " * SPACING}| {sete_nr.center(LINJEBREDDE)} |{" " * SPACING}') 
 
     print(f"{SEPARATOR}")
-printFormaterteSeter(opptatteSeter, seter, nodutgang)
+
+
+
+
 

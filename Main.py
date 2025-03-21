@@ -4,7 +4,7 @@ from Python_Files.InitializeFlytransport import initializeDatabase
 from Python_Files.FinnFlyrute import find_flyruter
 from Python_Files.BestillBilletter import bestillBilletter
 from Python_Files.FlytyperIFlyselskap import FinnFlyselskapsflaate
-from Python_Files.FinnLedigeSeter2 import hent_flytype_for_rute, hent_flyvninger, hent_ledige_seter, hent_seter_flytype
+from Python_Files.FinnLedigeSeter2 import hent_flytype_for_rute, hent_flyvninger, hent_ledige_seter, hent_seter_flytype, hent_opptatte_seter, print_formaterte_seter
 from Python_Files.SettInnRaderOgSeter import fyll_sete_tabell, fyll_rad_tabell
 
 
@@ -67,6 +67,7 @@ def main():
                 # Finne flytype på flyrute
                 rutenr = input("Velg rutenummer: ")
                 flytype = hent_flytype_for_rute(rutenr)
+
                 
                 if not flytype:
                     print("Flytype ikke funnet for den valgte ruten.")
@@ -78,14 +79,21 @@ def main():
                 flyvninger = hent_flyvninger (dato, rutenr)
 
                 if not flyvninger:
-                    print("Ingen flyvninger funnet for den valgte datoen og rutenummeret.")    
+                    print("Ingen flyvninger funnet for den valgte datoen og rutenummeret.")  
                     return
                 # ledige_seter = hent_ledige_seter(flytype)
 
                 for delflyvning in flyvninger:
-                    ledige_seter = hent_ledige_seter(flytype, delflyvning[-1])
-                    print(ledige_seter)
-                    print("---")
+                    opptatte_seter = hent_opptatte_seter(flytype, delflyvning[-1])
+                    opptatt_seteliste = [item[0] for item in opptatte_seter]
+
+                    alle_seter, nodutganger = hent_seter_flytype(flytype)
+                    print(f"{delflyvning[3]} - {delflyvning[4]}")
+                    print_formaterte_seter(opptatt_seteliste, alle_seter, nodutganger)
+
+                    
+
+                    
                 #hent_seter_flytype(flytype)
             except sqlite3.Error as message:
                 print("En feil oppstod: ", message)
